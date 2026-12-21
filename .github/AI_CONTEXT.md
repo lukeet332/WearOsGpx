@@ -90,3 +90,4 @@ hold our own `WakeLock`; defer phone sync to when charging/docked, never mid-run
 - The `WrongConstant` lint check can sometimes incorrectly flag comparisons of sealed class instances (like `ExerciseTrackedStatus`) using `==`; explicitly calling `.equals()` can resolve the false positive.
 - The `WrongConstant` lint check can flag `.equals()` on types from external libraries (like `ExerciseTrackedStatus`), whereas the idiomatic `==` operator correctly passes lint.
 - The `WrongConstant` lint check can flag the idiomatic `==` operator on types like `ExerciseTrackedStatus`, whereas explicitly calling `.equals()` resolves the false positive.
+- The `WrongConstant` lint check can fail when calling `.equals()` on `ExerciseTrackedStatus`, requiring the idiomatic `==` operator to pass lint.
