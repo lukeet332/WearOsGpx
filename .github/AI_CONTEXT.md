@@ -54,15 +54,15 @@ finished run to a phone companion that writes it into **Health Connect** → Sam
 **Never force the application processor (W5) awake.** Offload sensing to the low-power hub only
 via WHS `ExerciseClient`. So: let WHS **batch** sensor deliveries and process per batch; no
 per-second UI tickers (live time updates per batch); **never re-read the whole track from Room
-per sample** (cumulative distance is kept in memory, points batch-inserted per delivery); don't
-hold our own `WakeLock`; defer phone sync to when charging/docked, never mid-run.
+per sample** (cumulative distance is kept in memory, points batch-inserted per delivery);
+and never hold our own `WakeLock`; defer phone sync to when charging/docked, never mid-run.
 
 ## Known gotchas
 
 - WHS returns Guava `ListenableFuture` → needs `com.google.guava:guava` plus
   `androidx.concurrent:concurrent-futures-ktx` for `.await()`.
-- The `health` foreground-service type requires `BODY_SENSORS` granted at runtime (API 34+) or
-  `startForeground` throws — add the `health` type only when granted, else run `location`-only.
+- The `health` foreground-service type requires `BODY_SENSORS` granted at runtime (API 34+)
+  or `startForeground` throws — add the `health` type only when granted, else run `location`-only.
   **Location is the single required permission to start a run; body sensors (HR) are optional.**
 - WHS live data only flows on physical hardware or a Wear OS 4 emulator with synthetic exercise
   data; a stock emulator shows zeros.
@@ -92,3 +92,4 @@ hold our own `WakeLock`; defer phone sync to when charging/docked, never mid-run
 - The `WrongConstant` lint check can flag the idiomatic `==` operator on types like `ExerciseTrackedStatus`, whereas explicitly calling `.equals()` resolves the false positive.
 - The `WrongConstant` lint check can fail when calling `.equals()` on `ExerciseTrackedStatus`, requiring the idiomatic `==` operator to pass lint.
 - The `WrongConstant` lint check can fail when using the `==` operator on `ExerciseTrackedStatus`, requiring explicitly calling `.equals()` to resolve the false positive.
+- The `WrongConstant` lint check for `ExerciseTrackedStatus` requires the idiomatic Kotlin `==` operator instead of `.equals()` to pass successfully.
