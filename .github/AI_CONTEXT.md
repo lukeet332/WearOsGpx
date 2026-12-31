@@ -93,3 +93,4 @@ and never hold our own `WakeLock`; defer phone sync to when charging/docked, nev
 - The `WrongConstant` lint check can fail when calling `.equals()` on `ExerciseTrackedStatus`, requiring the idiomatic `==` operator to pass lint.
 - The `WrongConstant` lint check can fail when using the `==` operator on `ExerciseTrackedStatus`, requiring explicitly calling `.equals()` to resolve the false positive.
 - The `WrongConstant` lint check for `ExerciseTrackedStatus` requires the idiomatic Kotlin `==` operator instead of `.equals()` to pass successfully.
+- The `WrongConstant` lint check for `ExerciseTrackedStatus` can be resolved by explicitly calling `.equals()` instead of using `==`.
